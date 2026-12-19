@@ -217,4 +217,10 @@ document.querySelectorAll('[data-modal-close]').forEach(function(b){b.addEventLi
   var prof=document.getElementById('profileBtn');var pdrop=document.getElementById('profileDrop');if(prof&&pdrop){prof.addEventListener('click',function(e){e.stopPropagation();pdrop.classList.toggle('hidden')});document.addEventListener('click',function(){if(pdrop)pdrop.classList.add('hidden')})}
 
 renderQueue();
+function switchTab(btn, id) {
+  var card = btn.closest('.card');
+  card.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('border-blue-600', 'text-blue-600'); b.classList.add('border-transparent', 'text-slate-500'); });
+  btn.classList.add('border-blue-600', 'text-blue-600'); btn.classList.remove('border-transparent', 'text-slate-500');
+  card.querySelectorAll('.tab-content').forEach(function (c) { c.classList.toggle('hidden', c.id !== id); });
+}
 </script></body></html>

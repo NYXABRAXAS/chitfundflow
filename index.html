@@ -14,6 +14,7 @@
     <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-600 rounded-2xl mb-4 text-3xl">🏦</div>
     <h1 class="text-white font-black text-3xl tracking-tight">MCF Loan Origination System</h1>
     <p class="text-slate-400 mt-2">Muthoot Pappachan Chits (India) Pvt Ltd</p>
+    <p class="mt-3 inline-block text-xs text-amber-300 bg-amber-500/10 border border-amber-400/30 rounded-full px-3 py-1">Prize Money Disbursement aligned to Credit &amp; Prize Money Disbursement Policy w.e.f. 01/01/2027 · DEMO DATA ONLY</p>
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -61,7 +62,7 @@
     <!-- Role quick access -->
     <div class="space-y-3">
       <div class="text-white font-semibold text-sm mb-1 opacity-70">Quick Demo Access by Role</div>
-      <div class="grid grid-cols-1 gap-2" id="quickAccessList"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[60vh] overflow-y-auto pr-1" id="quickAccessList"></div>
     </div>
   </div>
 
@@ -88,9 +89,19 @@ const HINTS = {
   'CH': '<b>Credit Head:</b> Credit approval queue, in-principal approval, decline or escalate.',
   'FA': '<b>Final Approval Authority:</b> High-value and deviation case final sign-off.',
   'BA': '<b>Business Approver:</b> Final business sanction, approve for disbursement.',
-  'DISB': '<b>Disbursement Team:</b> UTR generation, fund transfer, disbursement tracking.',
+  'DISB': '<b>Disbursement Team:</b> UTR generation, fund transfer, disbursement tracking. PMMD-08 payment voucher (voucher date = remittance date).',
+  'L1_BM': '<b>L1 Branch Manager:</b> Recommender for every PM case; approver up to FL ₹10 L secured / ₹5 L semi & unsecured (proposed DOA – draft).',
+  'L2_RM': '<b>L2 Regional Manager:</b> FL > ₹10–25 L secured / > ₹5–10 L other; deviations marked L2 & above (proposed DOA – draft).',
+  'L3_RCM': '<b>L3 Regional Credit Manager:</b> FL > ₹25–50 L / > ₹10–20 L; deviation recommender & L3 deviations (proposed DOA – draft).',
+  'L4_ZM': '<b>L4 Zonal Manager:</b> FL > ₹50–75 L / > ₹20–30 L; PS-1 deviations (proposed DOA – draft).',
+  'L5_CBO': '<b>L5 Chief Business Officer:</b> FL > ₹75–100 L / > ₹30–50 L; most security deviations (proposed DOA – draft).',
+  'L6_HC': '<b>L6 Head – Credit:</b> FL > ₹100 L secured / > ₹50–100 L other; MORT-4, MORT-6, GEN-7 (proposed DOA – draft).',
+  'L7_CEO': '<b>L7 CEO:</b> Semi-secured & unsecured FL above ₹100 L (proposed DOA – draft).',
+  'LEGAL': '<b>Legal Officer:</b> Property legal verification & clearance for mortgage cases (POL §5.4(7)).',
+  'CUST': '<b>Safe Custody Officer:</b> Original document inward / outward registers under dual custody (POL §6).',
+  'HOF': '<b>HO Functional Head:</b> Infrastructure / Collections / National Operations approvals under the Expense DOA (draft).'
 };
-const ICONS = { ADMIN:'⚙️', BI:'📝', BS:'🔍', HUB:'🏦', FI:'📍', FC:'✔️', DEV:'⚡', RA:'📋', CH:'💼', FA:'🏅', BA:'📊', DISB:'💸' };
+const ICONS = { ADMIN:'⚙️', BI:'📝', BS:'🔍', HUB:'🏦', FI:'📍', FC:'✔️', DEV:'⚡', RA:'📋', CH:'💼', FA:'🏅', BA:'📊', DISB:'💸', L1_BM:'1️⃣', L2_RM:'2️⃣', L3_RCM:'3️⃣', L4_ZM:'4️⃣', L5_CBO:'5️⃣', L6_HC:'6️⃣', L7_CEO:'7️⃣', LEGAL:'⚖️', CUST:'🔐', HOF:'🏢' };
 
 LOS_DB.init();
 

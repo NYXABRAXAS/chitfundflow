@@ -118,5 +118,46 @@
     }
   };
 
+  /* ---- Prize Money Disbursement (Policy w.e.f. 01/01/2027) module links, appended per role ---- */
+  var PM = {
+    dash: { href: 'pm-dashboard.html', icon: '📊', text: 'PM Dashboards & MIS' },
+    apps: { href: 'pm-applications.html', icon: '🗂️', text: 'PM Applications' },
+    create: { href: 'pm-application.html?new=1', icon: '➕', text: 'New PM Application' },
+    approvals: { href: 'pm-approvals.html', icon: '✅', text: 'DOA Approval Queue' },
+    deviations: { href: 'pm-deviations.html', icon: '⚡', text: 'Deviation Management' },
+    calc: { href: 'pm-calculators.html', icon: '🧮', text: 'FOIR / Security / Surety Calc' },
+    forms: { href: 'pm-forms.html', icon: '📄', text: 'Document Generation' },
+    legal: { href: 'pm-legal.html', icon: '⚖️', text: 'Property Legal Verification' },
+    custody: { href: 'pm-custody.html', icon: '🔐', text: 'Safe Custody' },
+    expenses: { href: 'pm-expenses.html', icon: '🧾', text: 'Expense & Waiver DOA' },
+    policy: { href: 'pm-policy-config.html', icon: '⚙️', text: 'Policy Configuration' },
+    gap: { href: 'pm-gap-analysis.html', icon: '🧭', text: 'Policy Mapping & Gaps' },
+    tests: { href: 'pm-tests.html', icon: '🧪', text: 'Functional Test Report' }
+  };
+  var SECTION = { section: 'Prize Money · Policy 2027' };
+  var LEVEL = [PM.approvals, PM.deviations, PM.dash, PM.apps, PM.calc, PM.expenses, PM.gap];
+  var PM_LINKS = {
+    BI: [PM.dash, PM.apps, PM.create, PM.calc, PM.forms, PM.custody, PM.expenses, PM.gap],
+    BS: [PM.dash, PM.apps, PM.forms, PM.custody, PM.gap],
+    HUB: [PM.dash, PM.apps, PM.legal, PM.gap],
+    FI: [PM.apps, PM.forms],
+    FC: [PM.approvals, PM.dash, PM.apps, PM.deviations, PM.calc, PM.forms, PM.legal, PM.gap],
+    DEV: [PM.deviations, PM.dash, PM.apps, PM.gap],
+    RA: [PM.dash, PM.apps, PM.deviations, PM.gap],
+    CH: [PM.dash, PM.apps, PM.deviations, PM.gap],
+    FA: [PM.dash, PM.apps, PM.gap],
+    BA: [PM.dash, PM.apps, PM.gap],
+    DISB: [PM.approvals, PM.apps, PM.forms, PM.custody, PM.gap],
+    ADMIN: [PM.dash, PM.apps, PM.approvals, PM.deviations, PM.calc, PM.forms, PM.legal, PM.custody, PM.expenses, PM.policy, PM.gap, PM.tests]
+  };
+  ['L1_BM', 'L2_RM', 'L3_RCM', 'L4_ZM', 'L5_CBO', 'L6_HC', 'L7_CEO'].forEach(function (r) {
+    var lbl = LOS_CONFIG.workflowStates.roles[r].label;
+    NAV[r] = { label: lbl, links: [SECTION].concat(LEVEL) };
+  });
+  NAV.LEGAL = { label: 'Legal Officer', links: [SECTION, PM.legal, PM.apps, PM.forms, PM.gap] };
+  NAV.CUST = { label: 'Safe Custody Officer', links: [SECTION, PM.custody, PM.apps, PM.gap] };
+  NAV.HOF = { label: 'HO Functional Head', links: [SECTION, PM.expenses, PM.dash, PM.gap] };
+  Object.keys(PM_LINKS).forEach(function (r) { if (NAV[r]) NAV[r].links = NAV[r].links.concat([SECTION]).concat(PM_LINKS[r]); });
+
   global.NavConfig = NAV;
 })(window);

@@ -17,7 +17,8 @@
     if (!nav) return;
     var page = currentPage();
     nav.innerHTML = cfg.links.map(function (l) {
-      var active = l.href === page;
+      if (l.section) return '<div class="px-4 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-amber-400/80">' + l.section + '</div>';
+      var active = l.href === page || l.href.split('?')[0] === page && !/\?/.test(l.href);
       var cls = active
         ? 'flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all bg-blue-600 text-white'
         : 'flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-300 hover:bg-slate-700 hover:text-white';
@@ -40,7 +41,7 @@
     }
     panel.innerHTML = list.map(function (n) {
       return '<div class="px-4 py-3 hover:bg-slate-50 cursor-pointer" onclick="LOS_DB.markNotificationRead(\'' + n.id + '\')' +
-        (n.caseId ? ';location.href=\'case-details.html?caseId=' + n.caseId + '\'' : '') + '">' +
+        (n.caseId ? ';location.href=\'case-details.html?caseId=' + n.caseId + '\'' : (n.pmId ? ';location.href=\'pm-application.html?id=' + n.pmId + '\'' : '')) + '">' +
         '<div class="text-xs font-semibold text-slate-800">' + n.message + '</div>' +
         '<div class="text-xs text-slate-400 mt-0.5">' + new Date(n.timestamp).toLocaleString() + '</div></div>';
     }).join('');

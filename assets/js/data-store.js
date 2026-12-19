@@ -1,7 +1,7 @@
 /* LOS_DB — localStorage-backed data layer. Schema-versioned; seeds only when the version
    key is missing or stale so user-driven demo progress is never silently wiped. */
 (function (global) {
-  var SCHEMA_VERSION = 3;
+  var SCHEMA_VERSION = 4;
   var KEYS = {
     customers: 'los_customers',
     cases: 'los_cases',
@@ -31,6 +31,9 @@
     },
 
     reseed: function () {
+      // drop cached admin config copies so policy-2027 reference data (security types, DOA) reaches every browser
+      Object.keys(localStorage).forEach(function (k) { if (k.indexOf('los_cfg_') === 0) localStorage.removeItem(k); });
+      if (global.PMStore) { try { global.PMStore.reseed(); } catch (e) {} } else { localStorage.removeItem('pm_schema_version'); }
       var seed = global.LOS_SEED.generate();
       write(KEYS.customers, seed.customers);
       write(KEYS.cases, seed.cases);

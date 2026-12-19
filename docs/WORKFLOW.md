@@ -109,3 +109,7 @@ independently editable per-browser via `LOS_DB.getConfigCollection(name)` /
 (wired to a button in `admin-settings.html`) is the only way the seed ever regenerates
 after first load; the schema-version check in `data-store.js` guarantees normal navigation
 never silently wipes progress.
+
+## Prize Money Disbursement — Policy 2027 module
+
+The policy-aligned Prize Money workflow (GN-2 KYC, FOIR, security formulas, Surety Ready Reckoner, negative scoring, DOA L1–L7 routing (draft), deviations, PMMD-02 scrutiny, PMMD-08 voucher, safe custody, expense DOA, policy configuration, gap analysis and the in-browser test suite) is documented in [PRIZE_MONEY_POLICY_2027.md](PRIZE_MONEY_POLICY_2027.md).

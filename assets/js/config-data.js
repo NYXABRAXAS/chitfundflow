@@ -16,17 +16,20 @@
       {"code":"BR-009","name":"Pondicherry","state":"Puducherry","category":"Urban","zone":"East Zone","manager":"Mr. Kannan R","staff":11,"activeCases":3,"hub":"Chennai Hub","status":"Active"},
       {"code":"BR-010","name":"Kochi Hub","state":"Kerala","category":"Metro","zone":"West Zone","manager":"Mr. Suresh Nair","staff":19,"activeCases":6,"hub":"Chennai Hub","status":"Inactive"}
     ],
+    // Updated to Credit & Prize Money Disbursement Policy w.e.f. 01/01/2027 §5.1 (accepted value against FL).
+    // ltvCap = accepted fraction of the security's base value; null = formula / matrix driven (see assets/js/pm-policy.js).
     securityTypes: [
-      {"type":"Gold Ornaments","code":"Gold","category":"Primary","valueBand":"Rs. 50K - Rs. 50L","approvalAuthority":"Branch Manager","ltvCap":0.75,"status":"Active"},
-      {"type":"LIC Policy","code":"LIC","category":"Primary","valueBand":"Rs. 25K - Rs. 25L","approvalAuthority":"Hub Controller","ltvCap":0.85,"status":"Active"},
-      {"type":"Bank Guarantee","code":"BG","category":"Primary","valueBand":"Rs. 1L - Rs. 5Cr","approvalAuthority":"Credit Head","ltvCap":1.0,"status":"Active"},
-      {"type":"Fixed Deposit","code":"FD","category":"Primary","valueBand":"Rs. 50K - Rs. 2Cr","approvalAuthority":"Hub Controller","ltvCap":0.9,"status":"Active"},
-      {"type":"Mortgage (Property)","code":"Mortgage","category":"Collateral","valueBand":"Rs. 5L - Rs. 10Cr","approvalAuthority":"Credit Head","ltvCap":0.6,"status":"Active"},
-      {"type":"Chit Passbook","code":"Chit","category":"Primary","valueBand":"Rs. 10K - Rs. 10L","approvalAuthority":"Branch Manager","ltvCap":0.8,"status":"Active"},
-      {"type":"Sub-Debt","code":"Sub-Debt","category":"Subordinate","valueBand":"Rs. 5L - Rs. 5Cr","approvalAuthority":"Recommending Authority","ltvCap":0.7,"status":"Active"},
-      {"type":"Demat NCD","code":"NCD","category":"Primary","valueBand":"Rs. 1L - Rs. 1Cr","approvalAuthority":"Hub Controller","ltvCap":0.83,"status":"Active"},
-      {"type":"Demat Shares","code":"Equity","category":"Primary","valueBand":"Rs. 2L - Rs. 50L","approvalAuthority":"Credit Head","ltvCap":0.6,"status":"Active"},
-      {"type":"Personal Surety","code":"Surety","category":"Guarantee","valueBand":"Any","approvalAuthority":"Branch Manager","ltvCap":null,"status":"Active"}
+      {"type":"Gold Ornaments","code":"Gold","category":"Secured","valueBand":"100% of assessed value (22K+)","approvalAuthority":"Per Credit DOA (FL based)","ltvCap":1.0,"status":"Active","policyRef":"POL §5.1 #1"},
+      {"type":"LIC Policy","code":"LIC","category":"Secured","valueBand":"100% of surrender value","approvalAuthority":"Per Credit DOA (FL based)","ltvCap":1.0,"status":"Active","policyRef":"POL §5.1 #2"},
+      {"type":"Bank Guarantee","code":"BG","category":"Secured","valueBand":"100% of face value","approvalAuthority":"Per Credit DOA (FL based)","ltvCap":1.0,"status":"Active","policyRef":"POL §5.1 #3"},
+      {"type":"Fixed Deposit","code":"FD","category":"Secured","valueBand":"100% of principal","approvalAuthority":"Per Credit DOA (FL based)","ltvCap":1.0,"status":"Active","policyRef":"POL §5.1 #4"},
+      {"type":"Mortgage (Property)","code":"Mortgage","category":"Semi-Secured","valueBand":"FSV ≥ 150% of FL","approvalAuthority":"Per Credit DOA (FL based)","ltvCap":0.6667,"status":"Active","policyRef":"POL §5.1 #8"},
+      {"type":"Chit Passbook","code":"Chit","category":"Secured","valueBand":"Paid (excl. dividend) − 5.9% chit value","approvalAuthority":"Per Credit DOA (FL based)","ltvCap":null,"status":"Active","policyRef":"POL §5.1 #6"},
+      {"type":"Sub-Debt","code":"Sub-Debt","category":"Subordinate","valueBand":"Not listed in Policy 2027","approvalAuthority":"—","ltvCap":0.7,"status":"Legacy – not in Policy 2027","policyRef":"—"},
+      {"type":"Demat NCD","code":"NCD","category":"Secured","valueBand":"100% of face value (MPG group)","approvalAuthority":"Per Credit DOA (FL based)","ltvCap":1.0,"status":"Active","policyRef":"POL §5.1 #7A"},
+      {"type":"Demat Shares","code":"Equity","category":"Secured","valueBand":"50% of 6-month average (NIFTY 100)","approvalAuthority":"Per Credit DOA (FL based)","ltvCap":0.5,"status":"Active","policyRef":"POL §5.1 #7B"},
+      {"type":"Personal Surety","code":"Surety","category":"Unsecured","valueBand":"Surety Ready Reckoner","approvalAuthority":"Per Credit DOA (FL based)","ltvCap":null,"status":"Active","policyRef":"POL §8.1"},
+      {"type":"Deposit with Group Company","code":"GCD","category":"Secured","valueBand":"100% of principal (MCSL/MFL)","approvalAuthority":"Per Credit DOA (FL based)","ltvCap":1.0,"status":"Pending clarification","policyRef":"POL §5.1 #5 vs PMMD-02"}
     ],
     deviationMatrix: [
       {"code":"DEV-001","type":"CIBIL Score < 700","policyCategory":"Credit Policy","riskLevel":"Low","approvalAuthority":"Deviation Authority","conditions":"Reason + guarantor mandatory","trigger":{"field":"cibil","op":"<","value":700}},
@@ -38,14 +41,16 @@
       {"code":"DEV-007","type":"Multiple active loans","policyCategory":"Borrower Policy","riskLevel":"Medium","approvalAuthority":"Recommending Authority","conditions":"Debt consolidation review","trigger":{"field":"liveChits","op":">","value":3}},
       {"code":"DEV-008","type":"FI not completed on time","policyCategory":"Process Policy","riskLevel":"Low","approvalAuthority":"Hub Controller","conditions":"Documented reason required","trigger":{"field":"fiOverdue","op":"==","value":true}}
     ],
+    // Credit / Prize Money DOA Matrix 15/12/2026 §1 — PROPOSED (draft, pending formal approval). Basis = Future Liability.
+    // amountBand = Secured column; otherBand = Semi-secured & Unsecured column.
     approvalMatrix: [
-      {"level":"L1","amountBand":{"min":0,"max":500000},"label":"Up to Rs. 5 Lakhs","authority":"Branch Manager"},
-      {"level":"L2","amountBand":{"min":500000,"max":2500000},"label":"Rs. 5L - Rs. 25L","authority":"Hub Controller"},
-      {"level":"L3","amountBand":{"min":2500000,"max":10000000},"label":"Rs. 25L - Rs. 1 Cr","authority":"Recommending Authority + Credit Head"},
-      {"level":"L4","amountBand":{"min":10000000,"max":50000000},"label":"Rs. 1 Cr - Rs. 5 Cr","authority":"Credit Head + Business Approver"},
-      {"level":"L5","amountBand":{"min":50000000,"max":null},"label":"Rs. 5 Cr+","authority":"MD / Board Committee"},
-      {"level":"DEV-1","amountBand":{"min":null,"max":null},"label":"Any amount - policy deviation","authority":"Deviation Authority"},
-      {"level":"DEV-2","amountBand":{"min":null,"max":null},"label":"High-risk deviation","authority":"Credit Head"}
+      {"level":"L1","amountBand":{"min":0,"max":1000000},"otherBand":{"min":0,"max":500000},"label":"FL up to ₹10 L (Secured) / ₹5 L (Semi & Unsecured)","authority":"Branch Manager (BM)","status":"Draft – pending confirmation","securityType":"Secured / Semi-secured & Unsecured columns","preCondition":"Straight-through: FOIR, security, negative scoring, Surety Matrix & documents fully compliant","escalation":"Next level up","specialConditions":"Basis = Future Liability (not prize money). PROPOSED – not effective until formally approved (DOA 15/12/2026)"},
+      {"level":"L2","amountBand":{"min":1000000,"max":2500000},"otherBand":{"min":500000,"max":1000000},"label":"> ₹10–25 L / > ₹5–10 L","authority":"Regional Manager (RM)","status":"Draft – pending confirmation","securityType":"Secured / Semi-secured & Unsecured columns","preCondition":"Straight-through: FOIR, security, negative scoring, Surety Matrix & documents fully compliant","escalation":"Next level up","specialConditions":"Basis = Future Liability (not prize money). PROPOSED – not effective until formally approved (DOA 15/12/2026)"},
+      {"level":"L3","amountBand":{"min":2500000,"max":5000000},"otherBand":{"min":1000000,"max":2000000},"label":"> ₹25–50 L / > ₹10–20 L","authority":"Regional Credit Manager (RCM)","status":"Draft – pending confirmation","securityType":"Secured / Semi-secured & Unsecured columns","preCondition":"Straight-through: FOIR, security, negative scoring, Surety Matrix & documents fully compliant","escalation":"Next level up","specialConditions":"Basis = Future Liability (not prize money). PROPOSED – not effective until formally approved (DOA 15/12/2026)"},
+      {"level":"L4","amountBand":{"min":5000000,"max":7500000},"otherBand":{"min":2000000,"max":3000000},"label":"> ₹50–75 L / > ₹20–30 L","authority":"Zonal Manager (ZM)","status":"Draft – pending confirmation","securityType":"Secured / Semi-secured & Unsecured columns","preCondition":"Straight-through: FOIR, security, negative scoring, Surety Matrix & documents fully compliant","escalation":"Next level up","specialConditions":"Basis = Future Liability (not prize money). PROPOSED – not effective until formally approved (DOA 15/12/2026)"},
+      {"level":"L5","amountBand":{"min":7500000,"max":10000000},"otherBand":{"min":3000000,"max":5000000},"label":"> ₹75–100 L / > ₹30–50 L","authority":"Chief Business Officer (CBO)","status":"Draft – pending confirmation","securityType":"Secured / Semi-secured & Unsecured columns","preCondition":"Straight-through: FOIR, security, negative scoring, Surety Matrix & documents fully compliant","escalation":"Next level up","specialConditions":"Basis = Future Liability (not prize money). PROPOSED – not effective until formally approved (DOA 15/12/2026)"},
+      {"level":"L6","amountBand":{"min":10000000,"max":null},"otherBand":{"min":5000000,"max":10000000},"label":"> ₹100 L / > ₹50–100 L","authority":"Head – Credit","status":"Draft – pending confirmation","securityType":"Secured / Semi-secured & Unsecured columns","preCondition":"Straight-through: FOIR, security, negative scoring, Surety Matrix & documents fully compliant","escalation":"Next level up","specialConditions":"Basis = Future Liability (not prize money). PROPOSED – not effective until formally approved (DOA 15/12/2026)"},
+      {"level":"L7","amountBand":{"min":null,"max":null},"otherBand":{"min":10000000,"max":null},"label":"— / > ₹100 L","authority":"CEO","status":"Draft – pending confirmation","securityType":"Secured / Semi-secured & Unsecured columns","preCondition":"Straight-through: FOIR, security, negative scoring, Surety Matrix & documents fully compliant","escalation":"Next level up","specialConditions":"Basis = Future Liability (not prize money). PROPOSED – not effective until formally approved (DOA 15/12/2026)"}
     ],
     productConfig: {
       chitPeriods: [20, 25, 30, 40, 50, 60],
@@ -75,7 +80,17 @@
         "FA": {"label": "Final Approval Authority", "dashboard": "final-approval.html"},
         "BA": {"label": "Business Approver", "dashboard": "business-approval.html"},
         "DISB": {"label": "Disbursement Team", "dashboard": "disbursement.html"},
-        "ADMIN": {"label": "System Admin", "dashboard": "admin-dashboard.html"}
+        "ADMIN": {"label": "System Admin", "dashboard": "admin-dashboard.html"},
+        "L1_BM": {"label": "L1 – Branch Manager", "dashboard": "pm-approvals.html"},
+        "L2_RM": {"label": "L2 – Regional Manager", "dashboard": "pm-approvals.html"},
+        "L3_RCM": {"label": "L3 – Regional Credit Manager", "dashboard": "pm-approvals.html"},
+        "L4_ZM": {"label": "L4 – Zonal Manager", "dashboard": "pm-approvals.html"},
+        "L5_CBO": {"label": "L5 – Chief Business Officer", "dashboard": "pm-approvals.html"},
+        "L6_HC": {"label": "L6 – Head Credit", "dashboard": "pm-approvals.html"},
+        "L7_CEO": {"label": "L7 – CEO", "dashboard": "pm-approvals.html"},
+        "LEGAL": {"label": "Legal Officer", "dashboard": "pm-legal.html"},
+        "CUST": {"label": "Safe Custody Officer", "dashboard": "pm-custody.html"},
+        "HOF": {"label": "HO Functional Head (Infra / Collections / Ops)", "dashboard": "pm-expenses.html"}
       },
       states: [
         {"code":"NEW","stage":0,"owner":"BI","action":"Application received","screen":"bi-create-application.html","sla":null},
@@ -228,7 +243,17 @@
         "FA":   ["caseViewAll","camView","caseApprove","caseReject","reportsView"],
         "BA":   ["caseViewAll","camView","caseApprove","caseReject","caseHold","reportsView"],
         "DISB": ["caseViewAll","sanctionLetter","agreementGenerate","nachUpload","loanAccountGenerate","disburse","reportsView"],
-        "ADMIN":["caseViewAll","camView","adminUserManage","adminConfig","auditView","reportsView"]
+        "ADMIN":["caseViewAll","camView","adminUserManage","adminConfig","auditView","reportsView"],
+        "L1_BM":["caseViewAll","camView","caseApprove","caseReject","deviationApprove","deviationReject","reportsView"],
+        "L2_RM":["caseViewAll","camView","caseApprove","caseReject","deviationApprove","deviationReject","reportsView"],
+        "L3_RCM":["caseViewAll","camView","caseApprove","caseReject","deviationApprove","deviationReject","reportsView"],
+        "L4_ZM":["caseViewAll","camView","caseApprove","caseReject","deviationApprove","deviationReject","reportsView"],
+        "L5_CBO":["caseViewAll","camView","caseApprove","caseReject","deviationApprove","deviationReject","reportsView"],
+        "L6_HC":["caseViewAll","camView","caseApprove","caseReject","deviationApprove","deviationReject","reportsView"],
+        "L7_CEO":["caseViewAll","camView","caseApprove","caseReject","deviationApprove","deviationReject","reportsView"],
+        "LEGAL":["caseViewAll","docVerify","reportsView"],
+        "CUST":["caseViewAll","docVerify","reportsView"],
+        "HOF":["caseViewAll","reportsView"]
       }
     }
   };

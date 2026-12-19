@@ -1,0 +1,25 @@
+/* pm.css — small additions for the Prize Money (Policy 2027) module, in the existing design language */
+.pm-tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid #e2e8f0;background:#fff;border-radius:12px 12px 0 0;padding:0 8px}
+.pm-tabs button{padding:10px 12px;font-size:12px;font-weight:600;color:#64748b;border:none;background:none;border-bottom:2px solid transparent;white-space:nowrap;cursor:pointer}
+.pm-tabs button.active{color:#1d4ed8;border-bottom-color:#1d4ed8}
+.pm-tabs button .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:5px;vertical-align:middle}
+.dot-ok{background:#16a34a}.dot-warn{background:#d97706}.dot-bad{background:#dc2626}
+.kv{display:grid;grid-template-columns:minmax(120px,40%) 1fr;gap:4px 12px;font-size:12px}
+.kv dt{color:#64748b}.kv dd{font-weight:600;color:#1e293b}
+.rule-ref{font-size:10px;color:#6366f1;background:#eef2ff;border-radius:4px;padding:1px 5px;white-space:nowrap}
+.chk-ok{color:#16a34a}.chk-bad{color:#dc2626}.chk-warn{color:#d97706}.chk-clarify{color:#7c3aed}
+.step{display:flex;align-items:center;gap:8px;font-size:11px}
+.step .n{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:6px;padding:6px 8px;color:#334155}
+.form-input[disabled],.form-select[disabled]{background:#f8fafc;color:#475569}
+.grid-auto{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.pm-banner-demo{background:repeating-linear-gradient(45deg,#fff7ed,#fff7ed 10px,#ffedd5 10px,#ffedd5 20px)}
+pre.form-text{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:1.35;white-space:pre;overflow-x:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px;color:#111827}
+@media print{
+  aside,header,.no-print,#pmToast{display:none!important}
+  body,main{background:#fff!important;overflow:visible!important;height:auto!important}
+  .flex.h-screen{display:block!important;height:auto!important}
+  .card{box-shadow:none!important;border:none!important;padding:0!important}
+  pre.form-text{border:none;font-size:9px;white-space:pre-wrap}
+  .print-break{page-break-before:always}
+}
